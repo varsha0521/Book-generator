@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECOMMENDER 📖</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" href="download.png">
+</head>
+<body>
+    <h1> MOOD BASED BOOK RECOMMENDER 📖 </h1>
+    <div class="buttons">
+        <button onclick="suggest('fantasy')">📖 Fantasy</button>
+        <button onclick="suggest('drama')">🎭 Drama</button>
+        <button onclick="suggest('comedy')">😂 Comedy</button>
+        <button onclick="suggest('selfhelp')">🧠 Self-Help</button>
+
+    </div>
+    <p id="book">select the genre you want 📚</p>
+   <script>
+    const recommendations = {
+        fantasy:[
+            "Harry potter",
+            "Game Of Thrones",
+            "Fourth Wing",
+            "The Wheel Of Time"
+        ],
+        drama: [
+            "Me Before You",
+            "Looking For Alaska",
+            "Romeo And Juliet",
+            "The Fault In Our Stars"
+        ],
+        comedy: [
+            "Just For The Summers",
+            "Funny Stories",
+            "The Love Hypothesis",
+            "The Hating Game"
+        ],
+        selfhelp: [
+            "Atomic Habits",
+            "Rich Dad and Poor Dad",
+            "Ikigai",
+            "The Power Of Habits"
+        ]
+    };
+
+    function suggest(buttons){
+        const background ={
+            fantasy:"linear-gradient(135deg, #6a11cb, #2575fc)",
+            drama:"linear-gradient(135deg, #ff0844, #ffb199)",
+            comedy:"linear-gradient(135deg, #f7971e, #ffd200)",
+            selfhelp:"linear-gradient(135deg, #11998e, #38ef7d)" 
+        };
+        document.body.style.background = background[buttons];
+        
+        const suggestbooks = recommendations[buttons];
+        const randombooks = suggestbooks[Math.floor(Math.random() * suggestbooks.length)]
+        
+        document.getElementById("book").textContent = randombooks;
+    } 
+   </script>
+</body>
+</html>
